@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flashcards App</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="app-header">
+    <h1>Flashcards</h1>
+    <button class="button button-primary" id="new-deck-button" type="button" data-modal-open="deck-modal">+ New Deck</button>
+  </header>
+
+  <div class="app-layout">
+    <aside class="sidebar">
+      <h2>Decks</h2>
+      <nav aria-label="Decks">
+        <ul class="deck-list" id="deck-list"></ul>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <h2 class="deck-title" id="deck-title">Spanish Basics</h2>
+
+      <section class="toolbar" aria-label="Deck actions">
+        <div class="search-field">
+          <label for="card-search">Search cards</label>
+          <input id="card-search" type="search" placeholder="Search cards...">
+        </div>
+        <button class="button button-secondary" id="shuffle-button" type="button">Shuffle</button>
+        <button class="button button-primary" id="new-card-button" type="button">+ New Card</button>
+      </section>
+
+      <p class="card-counter" id="card-counter" aria-live="polite">Card 0 of 0</p>
+
+      <div class="empty-state" id="empty-state" hidden>
+        <p id="empty-state-message">No cards available.</p>
+        <button class="button button-primary" id="empty-state-action" type="button">+ New Card</button>
+      </div>
+
+      <section class="flashcard" id="flashcard-section" aria-label="Current flashcard">
+        <div class="card" id="flashcard" tabindex="0" aria-live="polite">
+          <div class="card-inner">
+            <article class="card-face card-face-front">
+              <span class="card-label">Front</span>
+              <p id="card-front">Hola</p>
+            </article>
+            <article class="card-face card-face-back">
+              <span class="card-label">Back</span>
+              <p id="card-back">Hello</p>
+            </article>
+          </div>
+        </div>
+        <nav class="card-actions" id="card-actions" aria-label="Card actions">
+          <button class="button button-secondary" type="button" data-card-action="edit">Edit Card</button>
+          <button class="button button-secondary deck-action-delete" type="button" data-card-action="delete">Delete Card</button>
+        </nav>
+      </section>
+
+      <nav class="study-controls" id="study-controls" aria-label="Study controls">
+        <button class="button button-secondary" id="previous-card" type="button">Previous</button>
+        <button class="button button-primary" id="flip-card" type="button">Flip</button>
+        <button class="button button-secondary" id="next-card" type="button">Next</button>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="app-footer">
+    <p>Keyboard shortcuts: <kbd>←</kbd> Previous <kbd>Space</kbd> Flip <kbd>→</kbd> Next</p>
+  </footer>
+
+  <div class="modal" id="deck-modal" role="dialog" aria-modal="true" aria-labelledby="deck-modal-title" aria-describedby="deck-modal-description" hidden>
+    <div class="modal-backdrop" data-modal-close="deck-modal"></div>
+    <div class="modal-content" role="document">
+      <div class="modal-header">
+        <h2 id="deck-modal-title">Create Deck</h2>
+        <button class="modal-close" type="button" aria-label="Close modal" data-modal-close="deck-modal">&times;</button>
+      </div>
+      <p id="deck-modal-description">Enter a name for this deck.</p>
+      <form class="modal-form" id="deck-form">
+        <label for="deck-name">Deck name</label>
+        <input id="deck-name" name="deck-name" type="text" required>
+        <div class="modal-actions">
+          <button class="button button-secondary" type="button" data-modal-close="deck-modal">Cancel</button>
+          <button class="button button-primary" id="deck-submit" type="submit">Create</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="card-modal" role="dialog" aria-modal="true" aria-labelledby="card-modal-title" aria-describedby="card-modal-description" hidden>
+    <div class="modal-backdrop" data-modal-close="card-modal"></div>
+    <div class="modal-content" role="document">
+      <div class="modal-header">
+        <h2 id="card-modal-title">Create Flashcard</h2>
+        <button class="modal-close" type="button" aria-label="Close modal" data-modal-close="card-modal">&times;</button>
+      </div>
+      <p id="card-modal-description">Add the front and back of your flashcard.</p>
+      <form class="modal-form" id="card-form">
+        <label for="card-front-input">Front</label>
+        <input id="card-front-input" name="front" type="text" required>
+        <label for="card-back-input">Back</label>
+        <input id="card-back-input" name="back" type="text" required>
+        <div class="modal-actions">
+          <button class="button button-secondary" type="button" data-modal-close="card-modal">Cancel</button>
+          <button class="button button-primary" id="card-modal-submit" type="submit">Create Card</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
